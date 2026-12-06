@@ -1,0 +1,6 @@
+id,email,quantity,status
+1,ann@example.com,2,paid
+2,bob@example.com,5,pending
+3,not-an-email,-3,shipped
+4,dev@example.com,1,refunded
+5,eve@example.com,abc,paid
