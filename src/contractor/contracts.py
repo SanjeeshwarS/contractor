@@ -18,5 +18,5 @@ class Order(BaseModel):
     """
     id: int = Field(description="Unique order ID.")
     email: EmailStr = Field(description="Customer email, syntax-checked.")
-    quantity: int = Field(ge=0, description="Number of items, must be > 0.")
+    quantity: int = Field(gt=0, description="Number of items, must be > 0.")
     status: Literal["paid", "pending", "refunded"] = Field(description="Current order status.")
