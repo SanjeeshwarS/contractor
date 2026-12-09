@@ -5,7 +5,7 @@ Define **data contracts** as Pydantic v2 models and validate CSV, JSON and YAML 
 ## Why
 Bad data breaks pipelines quietly. contractor makes the shape of your data explicit, so problems show up at the boundary with an exact row, field and reason.
 
-## Quick look
+## Quick look (CLI planned, not built yet)
     contractor validate orders.csv --contract Order
     contractor validate events.json --contract Event --strict
     contractor schema Order > order.schema.json
@@ -19,10 +19,25 @@ Bad data breaks pipelines quietly. contractor makes the shape of your data expli
 - JSON Schema generation
 - A benchmark against dataclasses and marshmallow
 
+## Usage (library)
+    from pathlib import Path
+    from contractor.contracts import Order
+    from contractor.engine import validate_rows
+    from contractor.loaders import load_file
+
+    valid, errors = validate_rows(load_file(Path("examples/orders.csv")), Order)
+
+`validate_rows` returns the valid models plus `(row_number, error_details)` for each bad row. `Order` has `id`, `email` (lowercased), `quantity` (> 0), `status` and `total` (a `Money` amount, so `"$1,250.00"` becomes `1250.00`).
+
+## Development
+    uv run pytest -v
+    uv run ruff check
+    uv run mypy src
+
 ## Roadmap
-- [ ] Project setup (uv, pytest, ruff, mypy)
-- [ ] Loaders and first contract
-- [ ] Custom types and validators
+- [x] Project setup (uv, pytest, ruff, mypy)
+- [x] Loaders and first contract
+- [x] Custom types and validators (`fields.py`, `Money` in `money.py`)
 - [ ] Unions and generics
 - [ ] Strict mode
 - [ ] Error reports
