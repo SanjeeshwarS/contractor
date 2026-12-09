@@ -2,7 +2,7 @@
 
 A data contract validator built on Pydantic v2. Define the shape of a dataset as a Pydantic model, load it from CSV, JSON or YAML, and get back the valid rows together with a precise report of every invalid one.
 
-> **Status:** early development. The library API below works today. The command-line interface and JSON Schema export are planned (see [Roadmap](#roadmap)).
+> **Status:** early development. The library API below works today.
 
 ## Features
 
@@ -77,14 +77,3 @@ uv run pytest -v     # run the tests
 uv run ruff check    # lint
 uv run mypy src      # type-check
 ```
-
-## Roadmap
-
-- [x] Project setup (uv, pytest, ruff, mypy)
-- [x] Loaders, contracts and validation engine
-- [x] Reusable field types and the `Money` type
-- [ ] Discriminated unions and a generic `Result[T]`
-- [ ] Strict and lax validation modes
-- [ ] Human-readable error reports
-- [ ] Command-line interface and JSON Schema export
-- [ ] Benchmarks and continuous integration
