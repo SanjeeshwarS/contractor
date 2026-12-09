@@ -21,6 +21,9 @@ class Money:
     def __eq__(self, other: object) -> bool:
         return isinstance(other, Money) and self.amount == other.amount
 
+    def __hash__(self) -> int:
+        return hash(self.amount)
+
     @classmethod
     def parse(cls, value: Any) -> "Money":
         if isinstance(value, Money):
