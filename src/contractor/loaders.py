@@ -1,9 +1,10 @@
 import csv
 import json
-import yaml
 from collections.abc import Callable
 from pathlib import Path
 from typing import Any
+
+import yaml
 
 Row = dict[str, Any]
 
