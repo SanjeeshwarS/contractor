@@ -1,6 +1,6 @@
-id,email,quantity,status
-1,ann@example.com,2,paid
-2,bob@example.com,5,pending
-3,not-an-email,-3,shipped
-4,dev@example.com,1,refunded
-5,eve@example.com,abc,paid
+id,email,quantity,status,total
+1,ann@example.com,2,paid,19.99
+2,bob@example.com,5,pending,"$1,250.00"
+3,not-an-email,-3,shipped,5
+4,dev@example.com,1,refunded,42.5
+5,eve@example.com,abc,paid,7

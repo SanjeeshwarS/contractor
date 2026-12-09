@@ -1,5 +1,5 @@
-- {id: 1, email: ann@example.com, quantity: 2, status: paid}
-- {id: 2, email: bob@example.com, quantity: 5, status: pending}
-- {id: 3, email: not-an-email, quantity: -3, status: shipped}
-- {id: 4, email: dev@example.com, quantity: 1, status: refunded}
-- {id: 5, email: eve@example.com, quantity: abc, status: paid}
+- {id: 1, email: ann@example.com, quantity: 2, status: paid, total: 19.99}
+- {id: 2, email: bob@example.com, quantity: 5, status: pending, total: "$1,250.00"}
+- {id: 3, email: not-an-email, quantity: -3, status: shipped, total: 5}
+- {id: 4, email: dev@example.com, quantity: 1, status: refunded, total: 42.5}
+- {id: 5, email: eve@example.com, quantity: abc, status: paid, total: '7'}
