@@ -8,6 +8,7 @@ validates each dict against a contract and collects the errors
 from pydantic import BaseModel, Field
 
 from contractor.fields import NormalizedEmail, PositiveInt, Status
+from contractor.money import Money
 
 
 class Order(BaseModel):
@@ -17,3 +18,4 @@ class Order(BaseModel):
     email: NormalizedEmail = Field(description="Customer email, lowercased.")
     quantity: PositiveInt = Field(description="Number of items, must be > 0.")
     status: Status = Field(description="Current order status.")
+    total: Money = Field(description="Order total, 2 decimal places.")
