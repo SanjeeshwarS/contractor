@@ -56,3 +56,9 @@ def test_json_schema_is_a_string_with_example():
     schema = adapter.json_schema()
     assert schema["type"] == "string"
     assert schema["examples"] == ["12.50"]
+
+def test_equal_money_is_hashable_and_dedupes():
+    a = Money(Decimal("1.00"))
+    b = Money.parse("$1")
+    assert hash(a) == hash(b)
+    assert len({a, b}) == 1
