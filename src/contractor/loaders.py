@@ -18,7 +18,7 @@ def load_json(path: Path) -> list[Row]:
     with path.open(encoding="utf-8") as f:
         data = json.load(f)
     if not isinstance(data, list):
-        raise ValueError(f"{path}: expected a list of rows at the top level")
+        raise TypeError(f"{path}: expected a list of rows at the top level")
     return data
 
 def load_yaml(path: Path) -> list[Row]:
@@ -26,7 +26,7 @@ def load_yaml(path: Path) -> list[Row]:
     with path.open(encoding="utf-8") as f:
         data = yaml.safe_load(f)
     if not isinstance(data, list):
-        raise ValueError(f"{path}:  expected a list of rows at the top level")
+        raise TypeError(f"{path}: expected a list of rows at the top level")
     return data
 
 _LOADERS: dict[str, Callable[[Path], list[Row]]] = {
