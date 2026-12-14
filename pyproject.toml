@@ -1,7 +1,7 @@
 [project]
 name = "contractor"
 version = "0.1.0"
-description = "Add your description here"
+description = "Validate CSV, JSON and YAML records against typed contracts"
 readme = "README.md"
 authors = [
     { name = "SanjeeshwarS", email = "sanjeeshwar@gmail.com" }
