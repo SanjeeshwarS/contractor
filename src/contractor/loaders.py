@@ -10,12 +10,12 @@ Row = dict[str, Any]
 
 def load_csv(path: Path) -> list[Row]:
     """Read a CSV file into a list of row dicts (all values are strings)."""
-    with path.open(encoding="utf-8", newline="") as f:
+    with path.open(encoding="utf-8-sig", newline="") as f:
         return list(csv.DictReader(f))
     
 def load_json(path: Path) -> list[Row]:
     """Read a JSON file whose top level is a list of objects."""
-    with path.open(encoding="utf-8") as f:
+    with path.open(encoding="utf-8-sig") as f:
         data = json.load(f)
     if not isinstance(data, list):
         raise TypeError(f"{path}: expected a list of rows at the top level")
